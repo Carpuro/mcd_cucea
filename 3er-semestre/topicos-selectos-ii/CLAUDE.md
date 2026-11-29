@@ -68,3 +68,7 @@ this subject.
 - Low RAM (16 GB): Claude Code reaps background jobs; run long evals as a detached Start-Process with
   num_workers=1. A full VOC test pass takes ~11 to 23 min on the laptop.
 - matplotlib in the torch env does not draw plain text or bbox text over imshow; use path_effects.
+- Team edits (2026-11-28): `proyectos/ProyectoFinal_SSD300/versiones_equipo/` holds V2 and V3 (Word-edited, not
+  reproducible with build_reporte.py). V3 adds a cover with all 5 member names, 1.1/1.2 intro, 4.11
+  Limitaciones and Edward's external-image tests (Figs 14-15). Pending review fixes listed to Carlos
+  (unnumbered section, em dash, Fig 14 not referenced, cropped Fig 15, names vs participation section).
