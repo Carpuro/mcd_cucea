@@ -48,7 +48,8 @@ indicador.
 
 ## Cómo reproducirlo
 
-Los CSV de la OCDE (unos 630 MB) no se suben. Se descomprimen los zip de Classroom en
+Los datos de Classroom están en [`../../datos/oecd_ict/`](../../datos/oecd_ict/) como zip (20 MB), con su README.
+Los CSV descomprimidos (unos 630 MB) no se suben: hay que descomprimir los zip en
 `../../datos/oecd_ict/`; ahí mismo están los PDF con la lista de indicadores. La primera vez hay que
 generar los dos archivos `.parquet` que usa el análisis:
 
