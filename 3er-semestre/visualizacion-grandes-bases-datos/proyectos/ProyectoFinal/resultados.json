@@ -1,0 +1,504 @@
+{
+ "n_paises_ai": 38,
+ "oecd_ai": {
+  "2020": 5.62463974334375,
+  "2021": 7.263013394575758,
+  "2024": 14.278847707225806,
+  "2025": 20.3010710412,
+  "2023": 8.734645692558825
+ },
+ "ai2023": {
+  "n": 32,
+  "mediana": 8.157,
+  "q_hi": 20.8064125,
+  "atipicos": {
+   "KOR": 30.28
+  },
+  "max": [
+   "KOR",
+   30.28
+  ],
+  "min": [
+   "ROU",
+   1.5056
+  ]
+ },
+ "ai2025": {
+  "n": 28,
+  "max": [
+   "DNK",
+   42.0324
+  ],
+  "min": [
+   "ROU",
+   5.2108
+  ],
+  "oecd": 20.3010710412
+ },
+ "evolucion": {
+  "2021": {
+   "mediana": 6.665400000000001,
+   "n": 33,
+   "iqr": 6.7339
+  },
+  "2023": {
+   "mediana": 8.157,
+   "n": 32,
+   "iqr": 6.260425
+  },
+  "2024": {
+   "mediana": 11.7626,
+   "n": 29,
+   "iqr": 12.132800000000001
+  },
+  "2025": {
+   "mediana": 18.900399999999998,
+   "n": 28,
+   "iqr": 17.110325
+  }
+ },
+ "tamano": {
+  "años": [
+   2020,
+   2025
+  ],
+  "inicio": {
+   "S10T49": 4.735059120247963,
+   "S50T249": 8.146941894727632,
+   "S_GE250": 16.68524672221536
+  },
+  "fin": {
+   "S10T49": 17.498779666,
+   "S50T249": 29.510964876333333,
+   "S_GE250": 52.08475547866667
+  },
+  "razon_inicio": 3.523767348725647,
+  "razon_fin": 2.9764793015747815,
+  "crec_peq": 3.695577863256675,
+  "crec_gde": 3.1216053526687793
+ },
+ "sector": {
+  "Construcción": [
+   4.250358528129032,
+   11.214397147896552
+  ],
+  "Hoteles y restaurantes": [
+   4.7103782535625,
+   12.625205609448276
+  ],
+  "Transporte y almacenamiento": [
+   6.4752151860625,
+   12.986119193655172
+  ],
+  "Comercio al por menor": [
+   6.297006867903226,
+   16.049370769285712
+  ],
+  "Manufactura": [
+   8.20751786369697,
+   19.459475449
+  ],
+  "Servicios administrativos": [
+   8.6683401444375,
+   19.844660244344823
+  ],
+  "Inmobiliarias": [
+   9.348750434133336,
+   20.110951694642857
+  ],
+  "Comercio al por mayor": [
+   8.693714443413793,
+   23.16729678251852
+  ],
+  "Servicios profesionales y científicos": [
+   15.70004149035484,
+   36.9029895762069
+  ],
+  "Información y comunicaciones": [
+   28.6548881375,
+   57.51138541448276
+  ]
+ },
+ "correlaciones": [
+  {
+   "cod": "E3_B",
+   "familia": "Seguridad",
+   "nombre": "Tuvo incidentes de seguridad TIC",
+   "n": 30,
+   "r": -0.219,
+   "rho": -0.059,
+   "r_sin_atip": 0.12
+  },
+  {
+   "cod": "G7_B",
+   "familia": "Misma familia (tecnologías)",
+   "nombre": "Hizo análisis de big data",
+   "n": 29,
+   "r": 0.244,
+   "rho": 0.278,
+   "r_sin_atip": 0.22
+  },
+  {
+   "cod": "D1_B",
+   "familia": "Comercio electrónico",
+   "nombre": "Recibe pedidos por redes",
+   "n": 30,
+   "r": 0.269,
+   "rho": 0.474,
+   "r_sin_atip": 0.438
+  },
+  {
+   "cod": "H1_B",
+   "familia": "Habilidades TIC",
+   "nombre": "Emplea especialistas TIC (2024)",
+   "n": 28,
+   "r": 0.4,
+   "rho": 0.389,
+   "r_sin_atip": 0.4
+  },
+  {
+   "cod": "B1_B",
+   "familia": "Presencia web",
+   "nombre": "Tiene sitio web",
+   "n": 30,
+   "r": 0.449,
+   "rho": 0.704,
+   "r_sin_atip": 0.702
+  },
+  {
+   "cod": "C3B_B",
+   "familia": "Software de gestión",
+   "nombre": "Usa CRM",
+   "n": 30,
+   "r": 0.496,
+   "rho": 0.697,
+   "r_sin_atip": 0.787
+  },
+  {
+   "cod": "A3E_B",
+   "familia": "Infraestructura",
+   "nombre": "Banda ancha de 100 Mbit/s o más",
+   "n": 28,
+   "r": 0.514,
+   "rho": 0.474,
+   "r_sin_atip": 0.514
+  },
+  {
+   "cod": "G3_B",
+   "familia": "Misma familia (tecnologías)",
+   "nombre": "Compra servicios en la nube",
+   "n": 32,
+   "r": 0.565,
+   "rho": 0.561,
+   "r_sin_atip": 0.549
+  },
+  {
+   "cod": "C3A_B",
+   "familia": "Software de gestión",
+   "nombre": "Usa ERP",
+   "n": 30,
+   "r": 0.619,
+   "rho": 0.592,
+   "r_sin_atip": 0.576
+  },
+  {
+   "cod": "C4_B",
+   "familia": "Software de gestión",
+   "nombre": "Comparte información de la cadena de suministro",
+   "n": 26,
+   "r": 0.637,
+   "rho": 0.703,
+   "r_sin_atip": 0.637
+  },
+  {
+   "cod": "B2_B",
+   "familia": "Presencia web",
+   "nombre": "Sitio web con pedidos en línea",
+   "n": 28,
+   "r": 0.646,
+   "rho": 0.582,
+   "r_sin_atip": 0.561
+  },
+  {
+   "cod": "H5_B",
+   "familia": "Habilidades TIC",
+   "nombre": "Vacantes TIC difíciles de cubrir",
+   "n": 26,
+   "r": 0.67,
+   "rho": 0.57,
+   "r_sin_atip": 0.67
+  },
+  {
+   "cod": "H4_B",
+   "familia": "Habilidades TIC",
+   "nombre": "Ofreció vacantes para especialistas TIC",
+   "n": 27,
+   "r": 0.674,
+   "rho": 0.624,
+   "r_sin_atip": 0.674
+  },
+  {
+   "cod": "D2_B",
+   "familia": "Comercio electrónico",
+   "nombre": "% de ventas por comercio electrónico",
+   "n": 25,
+   "r": 0.742,
+   "rho": 0.737,
+   "r_sin_atip": 0.742
+  },
+  {
+   "cod": "H3_B",
+   "familia": "Habilidades TIC",
+   "nombre": "Capacita al personal en TIC",
+   "n": 30,
+   "r": 0.744,
+   "rho": 0.703,
+   "r_sin_atip": 0.744
+  },
+  {
+   "cod": "K1_B",
+   "familia": "Redes sociales",
+   "nombre": "Usa redes sociales",
+   "n": 30,
+   "r": 0.796,
+   "rho": 0.788,
+   "r_sin_atip": 0.796
+  }
+ ],
+ "regresiones": {
+  "K1_B": {
+   "pendiente": 0.22027998302093357,
+   "r2": 0.634135360149706,
+   "n": 30
+  },
+  "H3_B": {
+   "pendiente": 0.37685686237120236,
+   "r2": 0.5529263960204109,
+   "n": 30
+  }
+ },
+ "svd": {
+  "n": 27,
+  "vars": [
+   "A3E_B",
+   "B1_B",
+   "B2_B",
+   "C3A_B",
+   "C3B_B",
+   "D1_B",
+   "E3_B",
+   "H3_B",
+   "K1_B"
+  ],
+  "var_exp": [
+   0.61,
+   0.123,
+   0.088
+  ],
+  "k": 3,
+  "J": [
+   178.14271037697122,
+   77.60748749405317,
+   46.731967928117335,
+   34.00056227973089,
+   23.85570105421019,
+   17.71112432758502,
+   13.504941914189276
+  ],
+  "r_pc1_ai": 0.8252142044576402,
+  "grupos": {
+   "1": {
+    "paises": [
+     "Bulgaria",
+     "Estonia",
+     "Grecia",
+     "Croacia",
+     "Hungría",
+     "Italia",
+     "Letonia",
+     "Polonia",
+     "Rumania",
+     "Eslovaquia",
+     "Turquía"
+    ],
+    "ai": 4.696590909090909
+   },
+   "2": {
+    "paises": [
+     "Austria",
+     "Chequia",
+     "Alemania",
+     "España",
+     "Francia",
+     "Irlanda",
+     "Lituania",
+     "Luxemburgo",
+     "Portugal",
+     "Eslovenia"
+    ],
+    "ai": 8.98552
+   },
+   "3": {
+    "paises": [
+     "Bélgica",
+     "Dinamarca",
+     "Finlandia",
+     "Países Bajos",
+     "Noruega",
+     "Suecia"
+    ],
+    "ai": 12.954099999999999
+   }
+  },
+  "carga": {
+   "Tuvo incidentes de seguridad TIC": 0.13,
+   "Banda ancha de 100 Mbit/s o más": 0.28,
+   "Recibe pedidos por redes": 0.296,
+   "Sitio web con pedidos en línea": 0.335,
+   "Capacita al personal en TIC": 0.347,
+   "Usa ERP": 0.354,
+   "Tiene sitio web": 0.377,
+   "Usa redes sociales": 0.395,
+   "Usa CRM": 0.401
+  }
+ },
+ "arbol": {
+  "n": 27,
+  "mediana": 7.8607,
+  "entropia": 0.9990102708804813,
+  "acc": 0.9629629629629629,
+  "loo": 0.7777777777777778,
+  "nodos": [
+   {
+    "id": 0,
+    "var": "H3_B",
+    "umbral": 19.407750129699707,
+    "izq": 1,
+    "der": 2,
+    "n": 27,
+    "altos": 14,
+    "paises": [
+     "Austria",
+     "Bélgica",
+     "Bulgaria",
+     "Chequia",
+     "Alemania",
+     "Dinamarca",
+     "España",
+     "Estonia",
+     "Finlandia",
+     "Francia",
+     "Grecia",
+     "Croacia",
+     "Hungría",
+     "Irlanda",
+     "Italia",
+     "Lituania",
+     "Luxemburgo",
+     "Letonia",
+     "Países Bajos",
+     "Noruega",
+     "Polonia",
+     "Portugal",
+     "Rumania",
+     "Eslovaquia",
+     "Eslovenia",
+     "Suecia",
+     "Turquía"
+    ]
+   },
+   {
+    "id": 1,
+    "var": null,
+    "umbral": -2.0,
+    "izq": -1,
+    "der": -1,
+    "n": 10,
+    "altos": 0,
+    "paises": [
+     "Bulgaria",
+     "Francia",
+     "Grecia",
+     "Hungría",
+     "Italia",
+     "Lituania",
+     "Letonia",
+     "Rumania",
+     "Eslovaquia",
+     "Turquía"
+    ]
+   },
+   {
+    "id": 2,
+    "var": "K1_B",
+    "umbral": 55.53324890136719,
+    "izq": 3,
+    "der": 4,
+    "n": 17,
+    "altos": 14,
+    "paises": [
+     "Austria",
+     "Bélgica",
+     "Chequia",
+     "Alemania",
+     "Dinamarca",
+     "España",
+     "Estonia",
+     "Finlandia",
+     "Croacia",
+     "Irlanda",
+     "Luxemburgo",
+     "Países Bajos",
+     "Noruega",
+     "Polonia",
+     "Portugal",
+     "Eslovenia",
+     "Suecia"
+    ]
+   },
+   {
+    "id": 3,
+    "var": null,
+    "umbral": -2.0,
+    "izq": -1,
+    "der": -1,
+    "n": 4,
+    "altos": 1,
+    "paises": [
+     "Chequia",
+     "Estonia",
+     "Croacia",
+     "Polonia"
+    ]
+   },
+   {
+    "id": 4,
+    "var": null,
+    "umbral": -2.0,
+    "izq": -1,
+    "der": -1,
+    "n": 13,
+    "altos": 13,
+    "paises": [
+     "Austria",
+     "Bélgica",
+     "Alemania",
+     "Dinamarca",
+     "España",
+     "Finlandia",
+     "Irlanda",
+     "Luxemburgo",
+     "Países Bajos",
+     "Noruega",
+     "Portugal",
+     "Eslovenia",
+     "Suecia"
+    ]
+   }
+  ],
+  "importancia": {
+   "Capacita al personal en TIC": 0.6550976674372732,
+   "Usa redes sociales": 0.3449023325627269
+  }
+ }
+}

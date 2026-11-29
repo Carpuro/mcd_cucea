@@ -39,3 +39,10 @@ this subject.
   across tasks (e.g. "Lo que más me llamó la atención" was used in 1.6 and 1.7).
 - Every number in the text comes from the script. Explain new variables (what they are and how they
   affect the result); the professor flagged unexplained variables before.
+
+## Proyecto final (due 2026-12-03)
+- PDF presentation, max 6 pages incl. cover, from OECD ICT datasets (`datos/oecd_ict/`, CSVs gitignored,
+  `business.parquet` cache). Indicator chosen: G14_B businesses using AI. Folder `proyectos/ProyectoFinal/`:
+  `analisis_pf.py` (figures + resultados.json), `build_presentacion.py` (python-pptx 16:9, cover + 5 slides).
+- Cross-section year 2023 (Eurostat rotating modules cover most other families that year); H1_B from 2024.
+  Korea is a Tukey outlier in 2023. No more class sessions after 13.

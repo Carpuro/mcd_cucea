@@ -94,3 +94,6 @@ __marimo__/
 3er-semestre/topicos-selectos-ii/datos/voc/
 *.pth.tar
 3er-semestre/topicos-selectos-ii/proyectos/ProyectoFinal_SSD300/resultados/_*.pt
+
+# ── Visualizacion proyecto final: OECD ICT CSVs (600 MB) ──
+3er-semestre/visualizacion-grandes-bases-datos/datos/oecd_ict/*.csv
