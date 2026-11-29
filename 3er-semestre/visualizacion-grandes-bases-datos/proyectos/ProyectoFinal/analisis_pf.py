@@ -167,7 +167,7 @@ def fig_correlaciones():
                       "rho": d.corr("spearman").iloc[0, 1], "r_sin_atip": d2.corr().iloc[0, 1]})
     T = pd.DataFrame(filas).sort_values("r")
     R["correlaciones"] = T.round(3).to_dict("records")
-    fig = plt.figure(figsize=(10.2, 5.9)); gs = fig.add_gridspec(2, 2, width_ratios=[1.25, 1])
+    fig = plt.figure(figsize=(10.2, 6.2)); gs = fig.add_gridspec(2, 2, width_ratios=[1.2, 1], height_ratios=[1.1, 1], hspace=0.55)
     ax = fig.add_subplot(gs[:, 0])
     ax.barh(range(len(T)), T.r, color=[COLFAM[f] for f in T.familia])
     ax.scatter(T.rho, range(len(T)), marker="|", color="black", s=90, zorder=3, label="Spearman")
@@ -180,19 +180,41 @@ def fig_correlaciones():
     for f, c in COLFAM.items():
         if f in set(T.familia): vis.append(plt.Rectangle((0, 0), 1, 1, color=c, label=f))
     ax.legend(handles=vis + [ax.collections[0]], frameon=False, fontsize=7.8, loc="upper center", bbox_to_anchor=(0.42, -0.13), ncol=3)
-    for k, c in enumerate(["K1_B", "H3_B"]):
-        bx = fig.add_subplot(gs[k, 1])
-        d = pd.concat([ai, w[c]], axis=1).dropna(); d.columns = ["ai", "x"]
-        es = d.index.isin(atip.index)
-        bx.scatter(d.x[~es], d.ai[~es], color=COLFAM[FAM[c][0]], s=26)
-        bx.scatter(d.x[es], d.ai[es], color=RED, s=30)
-        for p_ in d.index[es]: bx.annotate(PAIS[p_] + " (atípico)", (d.x[p_], d.ai[p_]), xytext=(-4, -2), textcoords="offset points", fontsize=8, color=RED, ha="right")
-        m_, b_ = np.polyfit(d.x[~es], d.ai[~es], 1); xs = np.linspace(d.x.min(), d.x.max(), 10)
-        bx.plot(xs, m_ * xs + b_, color="black", lw=1)
-        r2 = np.corrcoef(d.x[~es], d.ai[~es])[0, 1] ** 2
-        bx.set_xlabel(FAM[c][1] + " (%)", fontsize=9); bx.set_ylabel("Usa IA (%)", fontsize=9)
-        bx.text(0.02, 0.92, f"sin atípico: pendiente {m_:.2f}, R² = {r2:.2f}", transform=bx.transAxes, fontsize=8.5)
+    # simple regressions without the outlier (numbers for the text)
+    for c in ["K1_B", "H3_B"]:
+        d = pd.concat([ai, w[c]], axis=1).dropna(); d.columns = ["ai", "x"]; es = d.index.isin(atip.index)
+        m_, b_ = np.polyfit(d.x[~es], d.ai[~es], 1); r2 = np.corrcoef(d.x[~es], d.ai[~es])[0, 1] ** 2
         R.setdefault("regresiones", {})[c] = {"pendiente": float(m_), "r2": float(r2), "n": int((~es).sum())}
+    # session 7: correlation heatmap between the strongest indicators of other families
+    hv = ["G14_B", "K1_B", "H3_B", "B2_B", "C3A_B", "C3B_B", "A3E_B", "D1_B"]
+    corto = {"G14_B": "Usa IA", "K1_B": "Redes sociales", "H3_B": "Capacitación TIC", "B2_B": "Pedidos en web",
+             "C3A_B": "ERP", "C3B_B": "CRM", "A3E_B": "Banda ≥100 Mbit/s", "D1_B": "Recibe pedidos"}
+    Cm = w[hv].dropna().corr()
+    hx = fig.add_subplot(gs[0, 1])
+    im = hx.imshow(Cm.values, cmap="RdBu_r", vmin=-1, vmax=1)
+    for i in range(len(hv)):
+        for j in range(len(hv)):
+            hx.text(j, i, f"{Cm.values[i, j]:.2f}", ha="center", va="center", fontsize=6.3,
+                    color="white" if abs(Cm.values[i, j]) > 0.6 else "black")
+    hx.set_xticks(range(len(hv))); hx.set_xticklabels([corto[v] for v in hv], rotation=45, ha="right", fontsize=7)
+    hx.set_yticks(range(len(hv))); hx.set_yticklabels([corto[v] for v in hv], fontsize=7)
+    hx.set_title(f"Mapa de calor de correlaciones ({len(w[hv].dropna())} países)", fontsize=9)
+    fuera = Cm.where(~np.eye(len(hv), dtype=bool)).drop(index="G14_B", columns="G14_B")
+    R["mapa_calor"] = {"n": int(len(w[hv].dropna())), "max_entre": float(fuera.max().max()),
+                       "min_entre": float(fuera.min().min()), "media_entre": float(fuera.stack().mean())}
+    # sessions 3 and 7: scatter with marginal histograms
+    sx = fig.add_subplot(gs[1, 1])
+    d = pd.concat([ai, w["K1_B"]], axis=1).dropna(); d.columns = ["ai", "x"]; es = d.index.isin(atip.index)
+    sx.scatter(d.x[~es], d.ai[~es], color=COLFAM["Redes sociales"], s=22)
+    sx.scatter(d.x[es], d.ai[es], color=RED, s=26)
+    for p_ in d.index[es]: sx.annotate(PAIS[p_] + " (atípico)", (d.x[p_], d.ai[p_]), xytext=(-4, -2), textcoords="offset points", fontsize=7.5, color=RED, ha="right")
+    rk = R["regresiones"]["K1_B"]; xs = np.linspace(d.x.min(), d.x.max(), 10)
+    sx.plot(xs, rk["pendiente"] * xs + np.polyfit(d.x[~es], d.ai[~es], 1)[1], color="black", lw=1)
+    sx.set_xlabel("Usa redes sociales (%)", fontsize=8.5); sx.set_ylabel("Usa IA (%)", fontsize=8.5)
+    sx.text(0.02, 0.9, f"R² = {rk['r2']:.2f} (sin atípico)", transform=sx.transAxes, fontsize=8)
+    top = sx.inset_axes([0, 1.02, 1, 0.22], sharex=sx); top.hist(d.x, bins=8, color="#E8B6D6"); top.axis("off")
+    der = sx.inset_axes([1.02, 0, 0.18, 1], sharey=sx); der.hist(d.ai, bins=8, orientation="horizontal", color="#E8B6D6"); der.axis("off")
+    plt.colorbar(im, ax=hx, fraction=0.04, pad=0.02).ax.tick_params(labelsize=6.5)
     fig.tight_layout(); return guardar(fig, "f3_correlaciones.png")
 
 
@@ -215,25 +237,41 @@ def fig_svd_kmeans():
     nombre_g = {g: i for i, g in enumerate(orden)}
     lab = np.array([nombre_g[g] for g in km.labels_])
     r_pc1 = np.corrcoef(pcs[:, 0], M.G14_B)[0, 1]
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(10.0, 5.4), gridspec_kw={"width_ratios": [1.5, 1]})
+    fig = plt.figure(figsize=(10.0, 5.6)); gs = fig.add_gridspec(2, 2, width_ratios=[1.5, 1], height_ratios=[0.8, 1.2], hspace=0.45, wspace=0.42)
+    ax = fig.add_subplot(gs[:, 0]); ex = fig.add_subplot(gs[0, 1]); bx = fig.add_subplot(gs[1, 1])
+    ex.plot(kk, J, marker="o", color=NAVY); ex.scatter([k_opt], [J[k_opt - 1]], color=AMBER, s=70, zorder=3)
+    ex.set_title(f"Codo de K-medias: k = {k_opt}", fontsize=9.5); ex.set_xlabel("k", fontsize=8.5); ex.set_ylabel("J (inercia)", fontsize=8.5)
+    ex.tick_params(labelsize=8)
     cols = ["#9DB3D1", AMBER, NAVY, GREEN, RED][:k_opt]
     for g in range(k_opt):
         s = lab == g
         ax.scatter(pcs[s, 0], pcs[s, 1], s=M.G14_B.values[s] * 14 + 20, color=cols[g], alpha=0.8,
                    label=f"Grupo {g + 1}: IA promedio {M.G14_B.values[s].mean():.1f} %", edgecolor="white")
     for i, c in enumerate(M.index):
-        ax.annotate(PAIS.get(c, c), (pcs[i, 0], pcs[i, 1]), xytext=(5, 3), textcoords="offset points", fontsize=7.5)
+        derecha = pcs[i, 0] > pcs[:, 0].max() - 0.1
+        ax.annotate(PAIS.get(c, c), (pcs[i, 0], pcs[i, 1]), xytext=(-7, 5) if derecha else (5, 3), textcoords="offset points",
+                    fontsize=7.5, ha="right" if derecha else "left")
     ax.set_xlabel(f"Componente 1: madurez digital ({var[0] * 100:.0f} % de la varianza)")
     ax.set_ylabel(f"Componente 2 ({var[1] * 100:.0f} %)"); ax.legend(frameon=False, fontsize=8.5, loc="upper left")
     ax.set_title("Países según 9 indicadores de otras familias (tamaño = uso de IA)", fontsize=10.5)
     carga = pd.Series(Vt[0], index=[FAM[v][1] for v in vars_]).sort_values()
     bx.barh(range(len(carga)), carga.values, color=[COLFAM[FAM[v][0]] for v in pd.Series(Vt[0], index=vars_).sort_values().index])
-    bx.set_yticks(range(len(carga))); bx.set_yticklabels(carga.index, fontsize=8.5)
-    bx.axvline(0, color="black", lw=0.8); bx.set_title("Peso de cada indicador en la componente 1", fontsize=10.5)
+    import textwrap
+    bx.set_yticks(range(len(carga))); bx.set_yticklabels(["\n".join(textwrap.wrap(x, 20)) for x in carga.index], fontsize=7.3)
+    bx.tick_params(axis="x", labelsize=8)
+    bx.axvline(0, color="black", lw=0.8); bx.set_title("Peso de cada indicador en la componente 1 (V)", fontsize=9.5)
     R["svd"] = {"n": int(len(M)), "vars": vars_, "var_exp": var[:3].round(3).tolist(), "k": k_opt, "J": [float(j) for j in J],
                 "r_pc1_ai": float(r_pc1), "grupos": {str(g + 1): {"paises": [PAIS.get(c, c) for c in M.index[lab == g]],
                                                                      "ai": float(M.G14_B.values[lab == g].mean())} for g in range(k_opt)},
                 "carga": carga.round(3).to_dict()}
+    # session 8: multiple regression AI ~ training + social media (without the outlier), with VIF
+    d = w[["G14_B", "H3_B", "K1_B"]].dropna().drop(index=atip.index, errors="ignore")
+    Xr = np.column_stack([np.ones(len(d)), d.H3_B, d.K1_B]); beta, *_ = np.linalg.lstsq(Xr, d.G14_B, rcond=None)
+    pred = Xr @ beta; r2m = 1 - ((d.G14_B - pred) ** 2).sum() / ((d.G14_B - d.G14_B.mean()) ** 2).sum()
+    r12 = np.corrcoef(d.H3_B, d.K1_B)[0, 1]
+    R["multiple"] = {"n": int(len(d)), "b0": float(beta[0]), "b_h3": float(beta[1]), "b_k1": float(beta[2]),
+                     "r2": float(r2m), "r_h3_k1": float(r12), "vif": float(1 / (1 - r12 ** 2)),
+                     "r2_pc1": float(r_pc1 ** 2)}
     fig.tight_layout(); return guardar(fig, "f4_svd_kmeans.png")
 
 
@@ -247,6 +285,13 @@ def fig_arbol():
     acc = (t.predict(M[vars_]) == y).mean()
     loo = cross_val_score(DecisionTreeClassifier(criterion="entropy", max_depth=2, min_samples_leaf=4, random_state=0),
                           M[vars_], y, cv=LeaveOneOut()).mean()
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    log = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+    loo_log = cross_val_score(log, M[vars_], y, cv=LeaveOneOut()).mean()
+    loo_log2 = cross_val_score(make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)), M[["H3_B", "K1_B"]], y, cv=LeaveOneOut()).mean()
+    R["logistica"] = {"loo_9vars": float(loo_log), "loo_2vars": float(loo_log2)}
     T = t.tree_
     nodos = []
     for i in range(T.node_count):
