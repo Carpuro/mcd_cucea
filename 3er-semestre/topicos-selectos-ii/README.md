@@ -25,6 +25,12 @@ los modelos y generan las gráficas.
 Convención de nombres: `ActividadN_TopicosGBDII_CarlosPulidoRosas.py`. Cuando una actividad tiene
 dos notebooks se numeran `ActividadN_1_…` y `ActividadN_2_…`.
 
+## Proyecto final (`proyectos/`)
+
+| Proyecto | Tema | Carpeta |
+|---|---|---|
+| Detección de objetos con SSD300 (en equipo) | Continuación del entrenamiento en Modal, evaluación en PASCAL VOC2007 (mAP 75.19 %), análisis de errores e interfaces en marimo y Streamlit | [ProyectoFinal_SSD300](proyectos/ProyectoFinal_SSD300/) ([PDF](proyectos/ProyectoFinal_SSD300/versiones_equipo/V3_ProyectoFinal_SSD300_TopicosGBDII.pdf)) |
+
 ## Cómo ejecutar
 
 ```bash
