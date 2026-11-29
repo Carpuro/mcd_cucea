@@ -126,6 +126,7 @@
    "nombre": "Tuvo incidentes de seguridad TIC",
    "n": 30,
    "r": -0.219,
+   "p": 0.244,
    "rho": -0.059,
    "r_sin_atip": 0.12
   },
@@ -135,6 +136,7 @@
    "nombre": "Hizo análisis de big data",
    "n": 29,
    "r": 0.244,
+   "p": 0.202,
    "rho": 0.278,
    "r_sin_atip": 0.22
   },
@@ -144,6 +146,7 @@
    "nombre": "Recibe pedidos por redes",
    "n": 30,
    "r": 0.269,
+   "p": 0.151,
    "rho": 0.474,
    "r_sin_atip": 0.438
   },
@@ -153,6 +156,7 @@
    "nombre": "Emplea especialistas TIC (2024)",
    "n": 28,
    "r": 0.4,
+   "p": 0.035,
    "rho": 0.389,
    "r_sin_atip": 0.4
   },
@@ -162,6 +166,7 @@
    "nombre": "Tiene sitio web",
    "n": 30,
    "r": 0.449,
+   "p": 0.013,
    "rho": 0.704,
    "r_sin_atip": 0.702
   },
@@ -171,6 +176,7 @@
    "nombre": "Usa CRM",
    "n": 30,
    "r": 0.496,
+   "p": 0.005,
    "rho": 0.697,
    "r_sin_atip": 0.787
   },
@@ -180,6 +186,7 @@
    "nombre": "Banda ancha de 100 Mbit/s o más",
    "n": 28,
    "r": 0.514,
+   "p": 0.005,
    "rho": 0.474,
    "r_sin_atip": 0.514
   },
@@ -189,6 +196,7 @@
    "nombre": "Compra servicios en la nube",
    "n": 32,
    "r": 0.565,
+   "p": 0.001,
    "rho": 0.561,
    "r_sin_atip": 0.549
   },
@@ -198,6 +206,7 @@
    "nombre": "Usa ERP",
    "n": 30,
    "r": 0.619,
+   "p": 0.0,
    "rho": 0.592,
    "r_sin_atip": 0.576
   },
@@ -207,6 +216,7 @@
    "nombre": "Comparte información de la cadena de suministro",
    "n": 26,
    "r": 0.637,
+   "p": 0.0,
    "rho": 0.703,
    "r_sin_atip": 0.637
   },
@@ -216,6 +226,7 @@
    "nombre": "Sitio web con pedidos en línea",
    "n": 28,
    "r": 0.646,
+   "p": 0.0,
    "rho": 0.582,
    "r_sin_atip": 0.561
   },
@@ -225,6 +236,7 @@
    "nombre": "Vacantes TIC difíciles de cubrir",
    "n": 26,
    "r": 0.67,
+   "p": 0.0,
    "rho": 0.57,
    "r_sin_atip": 0.67
   },
@@ -234,6 +246,7 @@
    "nombre": "Ofreció vacantes para especialistas TIC",
    "n": 27,
    "r": 0.674,
+   "p": 0.0,
    "rho": 0.624,
    "r_sin_atip": 0.674
   },
@@ -243,6 +256,7 @@
    "nombre": "% de ventas por comercio electrónico",
    "n": 25,
    "r": 0.742,
+   "p": 0.0,
    "rho": 0.737,
    "r_sin_atip": 0.742
   },
@@ -252,6 +266,7 @@
    "nombre": "Capacita al personal en TIC",
    "n": 30,
    "r": 0.744,
+   "p": 0.0,
    "rho": 0.703,
    "r_sin_atip": 0.744
   },
@@ -261,9 +276,16 @@
    "nombre": "Usa redes sociales",
    "n": 30,
    "r": 0.796,
+   "p": 0.0,
    "rho": 0.788,
    "r_sin_atip": 0.796
   }
+ ],
+ "r_critico": 0.3610069077332332,
+ "no_signif": [
+  "Tuvo incidentes de seguridad TIC",
+  "Hizo análisis de big data",
+  "Recibe pedidos por redes"
  ],
  "regresiones": {
   "K1_B": {
@@ -282,6 +304,140 @@
   "max_entre": 0.8539319057127872,
   "min_entre": 0.30746498479215306,
   "media_entre": 0.6029226689264547
+ },
+ "crecimiento": {
+  "n": 28,
+  "media": 12.518739285714284,
+  "r_nivel": 0.6711202343950525,
+  "tabla": [
+   {
+    "cod": "E3_B",
+    "nombre": "Tuvo incidentes de seguridad TIC",
+    "familia": "Seguridad",
+    "beta": 0.007,
+    "p": 0.957,
+    "r_simple": 0.133,
+    "n": 27,
+    "beta_a0": 0.756
+   },
+   {
+    "cod": "H5_B",
+    "nombre": "Vacantes TIC difíciles de cubrir",
+    "familia": "Habilidades TIC",
+    "beta": 0.05,
+    "p": 0.788,
+    "r_simple": 0.537,
+    "n": 26,
+    "beta_a0": 0.728
+   },
+   {
+    "cod": "H4_B",
+    "nombre": "Ofreció vacantes para especialistas TIC",
+    "familia": "Habilidades TIC",
+    "beta": 0.119,
+    "p": 0.51,
+    "r_simple": 0.576,
+    "n": 27,
+    "beta_a0": 0.677
+   },
+   {
+    "cod": "H3_B",
+    "nombre": "Capacita al personal en TIC",
+    "familia": "Habilidades TIC",
+    "beta": 0.125,
+    "p": 0.579,
+    "r_simple": 0.558,
+    "n": 28,
+    "beta_a0": 0.577
+   },
+   {
+    "cod": "A3E_B",
+    "nombre": "Banda ancha de 100 Mbit/s o más",
+    "familia": "Infraestructura",
+    "beta": 0.14,
+    "p": 0.42,
+    "r_simple": 0.448,
+    "n": 28,
+    "beta_a0": 0.599
+   },
+   {
+    "cod": "D2_B",
+    "nombre": "% de ventas por comercio electrónico",
+    "familia": "Comercio electrónico",
+    "beta": 0.281,
+    "p": 0.174,
+    "r_simple": 0.686,
+    "n": 25,
+    "beta_a0": 0.545
+   },
+   {
+    "cod": "D1_B",
+    "nombre": "Recibe pedidos por redes",
+    "familia": "Comercio electrónico",
+    "beta": 0.349,
+    "p": 0.029,
+    "r_simple": 0.579,
+    "n": 28,
+    "beta_a0": 0.515
+   },
+   {
+    "cod": "K1_B",
+    "nombre": "Usa redes sociales",
+    "familia": "Redes sociales",
+    "beta": 0.392,
+    "p": 0.106,
+    "r_simple": 0.678,
+    "n": 28,
+    "beta_a0": 0.358
+   },
+   {
+    "cod": "C3A_B",
+    "nombre": "Usa ERP",
+    "familia": "Software de gestión",
+    "beta": 0.437,
+    "p": 0.018,
+    "r_simple": 0.688,
+    "n": 28,
+    "beta_a0": 0.39
+   },
+   {
+    "cod": "B2_B",
+    "nombre": "Sitio web con pedidos en línea",
+    "familia": "Presencia web",
+    "beta": 0.445,
+    "p": 0.003,
+    "r_simple": 0.73,
+    "n": 27,
+    "beta_a0": 0.508
+   },
+   {
+    "cod": "C3B_B",
+    "nombre": "Usa CRM",
+    "familia": "Software de gestión",
+    "beta": 0.616,
+    "p": 0.007,
+    "r_simple": 0.762,
+    "n": 28,
+    "beta_a0": 0.184
+   }
+  ]
+ },
+ "personas": {
+  "n": 28,
+  "r_genai": 0.7180544436994524,
+  "p_genai": 1.6910914750587004e-05,
+  "pendiente": 0.7422426765372013,
+  "gen_max": [
+   "NOR",
+   56.3231
+  ],
+  "gen_min": [
+   "TUR",
+   17.1915
+  ],
+  "n_codigo": 30,
+  "r_codigo": 0.45529414439767,
+  "p_codigo": 0.011466253191453446
  },
  "svd": {
   "n": 27,

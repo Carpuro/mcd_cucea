@@ -96,7 +96,16 @@ def fig_nivel():
     a23 = ai_t.get(2023)
     R["ai2025"] = {"n": int(len(a25)), "max": [a25.idxmax(), float(a25.max())], "min": [a25.idxmin(), float(a25.min())],
                    "oecd": float(oecd_ai.get(2025))}
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(9.4, 5.6), gridspec_kw={"width_ratios": [1.15, 1]})
+    fig = plt.figure(figsize=(9.6, 5.9)); gs = fig.add_gridspec(2, 2, width_ratios=[1.1, 1], hspace=0.55, wspace=0.3)
+    ax = fig.add_subplot(gs[:, 0]); bx = fig.add_subplot(gs[0, 1]); tx = fig.add_subplot(gs[1, 1])
+    xt = pct[(pct.MEASURE == "G14_B") & (pct.REF_AREA == "OECD") & (pct.ACTIVITY == "_T")]
+    tam = xt.pivot_table(index="TIME_PERIOD", columns="SIZE_CLASS", values="OBS_VALUE")[["S10T49", "S50T249", "S_GE250"]].dropna()
+    for c, (n, col) in {"S10T49": ("10 a 49", "#9DB3D1"), "S50T249": ("50 a 249", "#4C72B0"), "S_GE250": ("250 o más", NAVY)}.items():
+        tx.plot(tam.index, tam[c], marker="o", ms=4, color=col, lw=2, label=n)
+        tx.text(tam.index[-1] + 0.15, tam[c].iloc[-1], f"{tam[c].iloc[-1]:.0f} %", va="center", fontsize=8.5, color=col)
+    tx.set_xticks(tam.index); tx.tick_params(labelsize=8.5); tx.set_ylabel("% (promedio OCDE)", fontsize=8.5)
+    tx.legend(frameon=False, fontsize=8, title="Empleados", title_fontsize=8, loc="upper left")
+    tx.set_title("Serie de tiempo por tamaño de empresa", fontsize=10)
     y = np.arange(len(a25))
     for i, c in enumerate(a25.index):
         v23 = a23.get(c) if a23 is not None else np.nan
@@ -117,7 +126,7 @@ def fig_nivel():
         s = ai_t[a].dropna(); l_, h_ = tukey(s)
         for c, v in s[(s > h_) | (s < l_)].items():
             bx.annotate(PAIS.get(c, c), (k + 1, v), xytext=(6, 0), textcoords="offset points", fontsize=8.5, color=RED, va="center")
-    bx.set_ylabel("% de empresas que usan IA"); bx.set_title("Distribución entre países (Tukey)", fontsize=11)
+    bx.set_ylabel("% de empresas", fontsize=9); bx.set_title("Distribución entre países por año (Tukey)", fontsize=10); bx.tick_params(labelsize=8.5)
     R["evolucion"] = {str(a): {"mediana": float(np.median(d)), "n": int(len(d)), "iqr": float(np.subtract(*np.percentile(d, [75, 25])))}
                       for a, d in zip(años, datos)}
     fig.tight_layout(); return guardar(fig, "f1_nivel.png")
@@ -163,13 +172,22 @@ def fig_correlaciones():
     sin = ai.drop(atip.index)
     for c, (fam, nom) in FAM.items():
         d = pd.concat([ai, w[c]], axis=1).dropna(); d2 = pd.concat([sin, w[c]], axis=1).dropna()
-        filas.append({"cod": c, "familia": fam, "nombre": nom, "n": len(d), "r": d.corr().iloc[0, 1],
+        from scipy import stats
+        r_, p_ = stats.pearsonr(d.iloc[:, 0], d.iloc[:, 1])
+        filas.append({"cod": c, "familia": fam, "nombre": nom, "n": len(d), "r": r_, "p": p_,
                       "rho": d.corr("spearman").iloc[0, 1], "r_sin_atip": d2.corr().iloc[0, 1]})
     T = pd.DataFrame(filas).sort_values("r")
     R["correlaciones"] = T.round(3).to_dict("records")
     fig = plt.figure(figsize=(10.2, 6.2)); gs = fig.add_gridspec(2, 2, width_ratios=[1.2, 1], height_ratios=[1.1, 1], hspace=0.55)
     ax = fig.add_subplot(gs[:, 0])
-    ax.barh(range(len(T)), T.r, color=[COLFAM[f] for f in T.familia])
+    barras = ax.barh(range(len(T)), T.r, color=[COLFAM[f] for f in T.familia])
+    for br, p_ in zip(barras, T.p):
+        if p_ >= 0.05: br.set_alpha(0.35); br.set_hatch("///")
+    from scipy import stats as _st
+    n30 = 30; tcr = _st.t.ppf(0.975, n30 - 2); rcr = tcr / np.sqrt(n30 - 2 + tcr ** 2)
+    ax.axvline(rcr, color="black", ls=":", lw=1)
+    ax.text(rcr + 0.01, len(T) - 0.35, f"significativa al 5 % (n = 30): r > {rcr:.2f}", fontsize=7.5)
+    R["r_critico"] = float(rcr); R["no_signif"] = [FAM[c][1] for c, p_ in zip(T.cod, T.p) if p_ >= 0.05]
     ax.scatter(T.rho, range(len(T)), marker="|", color="black", s=90, zorder=3, label="Spearman")
     for i, (r_, n_) in enumerate(zip(T.r, T.n)):
         ax.text(max(r_, 0) + 0.02, i, f"{r_:.2f} (n={n_})", va="center", fontsize=8)
@@ -194,11 +212,11 @@ def fig_correlaciones():
     im = hx.imshow(Cm.values, cmap="RdBu_r", vmin=-1, vmax=1)
     for i in range(len(hv)):
         for j in range(len(hv)):
-            hx.text(j, i, f"{Cm.values[i, j]:.2f}", ha="center", va="center", fontsize=6.3,
-                    color="white" if abs(Cm.values[i, j]) > 0.6 else "black")
+            if i != j and abs(Cm.values[i, j]) >= 0.75:
+                hx.text(j, i, f"{Cm.values[i, j]:.2f}", ha="center", va="center", fontsize=7, color="white")
     hx.set_xticks(range(len(hv))); hx.set_xticklabels([corto[v] for v in hv], rotation=45, ha="right", fontsize=7)
     hx.set_yticks(range(len(hv))); hx.set_yticklabels([corto[v] for v in hv], fontsize=7)
-    hx.set_title(f"Mapa de calor de correlaciones ({len(w[hv].dropna())} países)", fontsize=9)
+    hx.set_title(f"Mapa de calor de correlaciones ({len(w[hv].dropna())} países; se anotan r ≥ 0.75)", fontsize=9)
     fuera = Cm.where(~np.eye(len(hv), dtype=bool)).drop(index="G14_B", columns="G14_B")
     R["mapa_calor"] = {"n": int(len(w[hv].dropna())), "max_entre": float(fuera.max().max()),
                        "min_entre": float(fuera.min().min()), "media_entre": float(fuera.stack().mean())}
@@ -216,6 +234,55 @@ def fig_correlaciones():
     der = sx.inset_axes([1.02, 0, 0.18, 1], sharey=sx); der.hist(d.ai, bins=8, orientation="horizontal", color="#E8B6D6"); der.axis("off")
     plt.colorbar(im, ax=hx, fraction=0.04, pad=0.02).ax.tick_params(labelsize=6.5)
     fig.tight_layout(); return guardar(fig, "f3_correlaciones.png")
+
+
+# ============================ NEW SLIDE: growth 2023-2025 and people ==========
+def fig_dinamica_personas():
+    import statsmodels.api as sm
+    from scipy import stats
+    d = (ai_t[2025] - ai_t[2023]).rename("d")
+    filas = []
+    for c in ["C3B_B", "B2_B", "C3A_B", "D1_B", "K1_B", "D2_B", "H3_B", "H4_B", "H5_B", "A3E_B", "E3_B"]:
+        x = pd.concat([d, ai_t[2023].rename("a0"), w[c].rename("x")], axis=1).dropna()
+        z = (x - x.mean()) / x.std()
+        m = sm.OLS(z.d, sm.add_constant(z[["a0", "x"]])).fit()
+        filas.append({"cod": c, "nombre": FAM[c][1], "familia": FAM[c][0], "beta": float(m.params.x), "p": float(m.pvalues.x),
+                      "r_simple": float(stats.pearsonr(x.x, x.d)[0]), "n": int(len(x)), "beta_a0": float(m.params.a0)})
+    T = pd.DataFrame(filas).sort_values("beta")
+    dd = pd.concat([d, ai_t[2023]], axis=1).dropna()
+    R["crecimiento"] = {"n": int(len(dd)), "media": float(dd.d.mean()), "r_nivel": float(dd.corr().iloc[0, 1]),
+                        "tabla": T.round(3).to_dict("records")}
+    ind = pd.read_parquet(os.path.join(DATOS, "individuals_total.parquet"))
+    ind = ind[~ind.REF_AREA.isin(["EU27", "OECD"])]
+    gen = ind[(ind.MEASURE == "D1X_I") & (ind.TIME_PERIOD == 2025)].set_index("REF_AREA").OBS_VALUE
+    cod = ind[(ind.MEASURE == "H1K_I") & (ind.TIME_PERIOD == 2023)].set_index("REF_AREA").OBS_VALUE
+    q = pd.concat([ai_t[2025].rename("ai"), gen.rename("gen")], axis=1).dropna()
+    r_g, p_g = stats.pearsonr(q.gen, q.ai)
+    q2 = pd.concat([ai_t[2023].rename("ai"), cod.rename("cod")], axis=1).dropna()
+    r_c, p_c = stats.pearsonr(q2.cod, q2.ai)
+    m_, b_ = np.polyfit(q.gen, q.ai, 1)
+    R["personas"] = {"n": int(len(q)), "r_genai": float(r_g), "p_genai": float(p_g), "pendiente": float(m_),
+                     "gen_max": [q.gen.idxmax(), float(q.gen.max())], "gen_min": [q.gen.idxmin(), float(q.gen.min())],
+                     "n_codigo": int(len(q2)), "r_codigo": float(r_c), "p_codigo": float(p_c)}
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(10.0, 5.0), gridspec_kw={"width_ratios": [1.1, 1], "wspace": 0.4})
+    br = ax.barh(range(len(T)), T.beta, color=[COLFAM[f] for f in T.familia])
+    for b_i, p_ in zip(br, T.p):
+        if p_ >= 0.05: b_i.set_alpha(0.35); b_i.set_hatch("///")
+    for i, (bt, p_) in enumerate(zip(T.beta, T.p)):
+        ax.text(max(bt, 0) + 0.02, i, f"{bt:.2f} (p = {p_:.3f})", va="center", fontsize=7.5)
+    ax.set_yticks(range(len(T))); ax.set_yticklabels(T.nombre, fontsize=8)
+    ax.axvline(0, color="black", lw=0.8); ax.set_xlim(-0.1, 0.95)
+    ax.set_xlabel("Efecto estandarizado sobre el crecimiento de la IA\n2023 a 2025, controlando el nivel de 2023", fontsize=8.5)
+    ax.set_title("¿Qué anticipa el crecimiento? (rayado = no significativo)", fontsize=9.5)
+    ax.tick_params(axis="x", labelsize=8)
+    bx.scatter(q.gen, q.ai, color="#8172B3", s=30)
+    for c in q.index:
+        bx.annotate(PAIS.get(c, c), (q.gen[c], q.ai[c]), xytext=(3, 2), textcoords="offset points", fontsize=6.5)
+    xs = np.linspace(q.gen.min(), q.gen.max(), 10); bx.plot(xs, m_ * xs + b_, color="black", lw=1)
+    bx.set_xlabel("Personas que usaron IA generativa (% de 16 a 74 años, 2025)", fontsize=8.5)
+    bx.set_ylabel("Empresas que usan IA (%, 2025)", fontsize=8.5)
+    bx.set_title(f"Empresas y personas (otro conjunto): r = {r_g:.2f}", fontsize=9.5); bx.tick_params(labelsize=8)
+    fig.tight_layout(); return guardar(fig, "f6_dinamica_personas.png")
 
 
 # ============================ SLIDE 5: SVD + K-means ========================
@@ -331,7 +398,7 @@ def fig_arbol():
 
 
 if __name__ == "__main__":
-    for f in (fig_nivel, fig_tamano_sector, fig_correlaciones, fig_svd_kmeans, fig_arbol):
+    for f in (fig_nivel, fig_tamano_sector, fig_correlaciones, fig_dinamica_personas, fig_svd_kmeans, fig_arbol):
         print(f())
     json.dump(R, open(os.path.join(HERE, "resultados.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(json.dumps({k: R[k] for k in ("ai2023", "ai2025", "evolucion", "tamano", "svd", "regresiones")}, ensure_ascii=False, indent=0)[:4000])
