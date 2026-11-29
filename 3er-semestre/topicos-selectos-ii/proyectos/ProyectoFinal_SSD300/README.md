@@ -4,7 +4,7 @@
 **Profesor:** Mtro. Iván Alejandro Toledano Juárez
 **Trabajo en equipo** (5 integrantes)
 
-📄 **Reporte final:** [V3_ProyectoFinal_SSD300_TopicosGBDII.pdf](versiones_equipo/V3_ProyectoFinal_SSD300_TopicosGBDII.pdf)
+📄 **Reporte final:** [ProyectoFinal_SSD300_TopicosGBDII.pdf](ProyectoFinal_SSD300_TopicosGBDII.pdf) (versión V3, la más reciente del equipo)
 
 Continuamos el entrenamiento del detector SSD300 del tutorial
 [sgrvinod/a-PyTorch-Tutorial-to-Object-Detection](https://github.com/sgrvinod/a-PyTorch-Tutorial-to-Object-Detection)
@@ -45,13 +45,12 @@ construimos dos interfaces para probarlo: una en marimo (molab) y otra local en 
 
 | Ruta | Qué es |
 |---|---|
-| `versiones_equipo/V3_...pdf` / `.docx` | Reporte final editado por el equipo (la versión más reciente) |
-| `versiones_equipo/V2_...` | Versión intermedia del equipo |
-| `ProyectoFinal_SSD300_TopicosGBDII.pdf` / `.docx` | Versión base generada con `codigo/build_reporte.py` |
+| `ProyectoFinal_SSD300_TopicosGBDII.pdf` / `.docx` | **Reporte final (V3)**, editado por el equipo |
+| `versiones_equipo/` | Versiones anteriores: V1 (base generada con `codigo/build_reporte.py`) y V2 |
 | `codigo/evaluar_ssd.py` | Evaluación en VOC2007 test (mAP), experimento de NMS, velocidad y ejemplos |
 | `codigo/analisis_ssd.py` | Comparación época 83 contra 160, curvas de precisión contra recall y AP por tamaño |
 | `codigo/mas_analisis.py` | Pérdida de los 5 checkpoints, ficha del modelo, tipos de error, umbrales y ejemplo de ajuste de cajas |
-| `codigo/figuras_*.py`, `build_reporte.py` | Figuras y armado del reporte base |
+| `codigo/figuras_*.py`, `build_reporte.py` | Figuras y armado de la versión base (V1) |
 | `codigo/app_camara.py` | Aplicación local en Streamlit |
 | `codigo/model.py`, `utils.py`, `datasets.py` | Archivos del repositorio del tutorial (versión del equipo) |
 | `resultados/*.json` | Métricas de Modal y de la evaluación local |

@@ -23,7 +23,10 @@ from build_tarea16 import (add_para, add_heading, add_caption, add_pic, make_tab
                            add_apa, clear_body_after_table1, NAVY, TEMPLATE, SOFFICE, num)
 
 RES = os.path.join(PROY, "resultados"); FIG = os.path.join(RES, "figuras")
-NOMBRE = "ProyectoFinal_SSD300_TopicosGBDII"
+# The final report (V3, edited by the team in Word) lives in the project root; this script only
+# rebuilds the base version V1 in versiones_equipo/ so it never overwrites the team's edits.
+NOMBRE = "V1_ProyectoFinal_SSD300_TopicosGBDII"
+SALIDA = os.path.join(PROY, "versiones_equipo")
 
 M1 = json.load(open(os.path.join(RES, "metrics_100_vs_130.json")))["checkpoints"]
 M2 = json.load(open(os.path.join(RES, "metrics_130_160_190.json")))["checkpoints"]
@@ -530,11 +533,9 @@ def build():
     ]:
         add_apa(doc, t)
 
-    out = os.path.join(PROY, NOMBRE + ".docx")
+    out = os.path.join(SALIDA, NOMBRE + ".docx")
     doc.save(out); print("DOCX:", out)
-    subprocess.run([SOFFICE, "--headless", "--convert-to", "pdf", "--outdir", PROY, out], check=True, capture_output=True)
-    for ext in (".docx", ".pdf"):
-        shutil.copy(out.replace(".docx", ext), os.path.join(os.path.expanduser("~"), "Downloads", NOMBRE + ext))
+    subprocess.run([SOFFICE, "--headless", "--convert-to", "pdf", "--outdir", SALIDA, out], check=True, capture_output=True)
     print("PDF:", out.replace(".docx", ".pdf"))
 
 
