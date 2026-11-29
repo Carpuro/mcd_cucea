@@ -97,3 +97,4 @@ __marimo__/
 
 # ── Visualizacion proyecto final: OECD ICT CSVs (600 MB) ──
 3er-semestre/visualizacion-grandes-bases-datos/datos/oecd_ict/*.csv
+3er-semestre/visualizacion-grandes-bases-datos/datos/oecd_ict/*.parquet
