@@ -102,3 +102,11 @@ this subject.
 ## Other activities
 - `tareas/Actividad_Referencias/`: 16-reference analysis (`build_referencias.py`, DOCX/PDF/XLSX),
   from the earlier manufacturing framing.
+
+## Protocol presentation (`tareas/Presentacion_Protocolo/`, 2026-12-02)
+- `build_presentacion_protocolo.py` fills the CUCEA "Presentación de Proyectos" template (copied from the
+  thesis repo) with the CURRENT protocol: the random forest version in
+  `Downloads\Protocolo MCD - Movilidad laboral con random forest.docx` (single hypothesis: AI exposure
+  cuts the RF Brier error by at least 5 %), NOT `contenido_protocolo.py` (older H1/H2 framing).
+- 9 slides: cover, Cap. I (x3), II, III (Enfoque + numbered Métodos y técnicas, like Javier's deck),
+  IV, Cronograma, Gracias. Repo copy has no phone; the Downloads copy reads `../Protocolo/telefono.local.txt`.
