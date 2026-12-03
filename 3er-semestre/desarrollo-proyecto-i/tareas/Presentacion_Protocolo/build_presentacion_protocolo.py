@@ -256,7 +256,7 @@ def construir(telefono):
     for p in cab.paragraphs:
         for r in p.runs:
             if "2025B" in r.text or "Aspirantes" in r.text:
-                r.text = r.text.replace("Aspirantes 2025B", "Protocolo de tesis 2026B").replace("Aspirantes", "Protocolo de tesis").replace("2025B", "2026B")
+                r.text = r.text.replace("Aspirantes 2025B", "Coloquio 2026B").replace("Aspirantes", "Coloquio").replace("2025B", "2026B")
             r.text = r.text.replace("ciencias de los datos", "ciencia de los datos")
     tit = s[0].shapes[4].text_frame
     for p in tit.paragraphs:
